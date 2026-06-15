@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Dashboard - Stackly</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link rel="stylesheet" href="css/dashboard.css">
+</head>
+<body>
+
+  <!-- Sidebar -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-brand">
+      <i class="fas fa-leaf"></i><div><h2>Stackly</h2></div>
+      <span>Admin</span>
+    </div>
+    <nav class="sidebar-nav">
+      <div class="nav-label">Main</div>
+      <a class="nav-item active" onclick="switchTab('overview', this)">
+        <i class="fas fa-th-large"></i> Dashboard
+      </a>
+      <a class="nav-item" onclick="switchTab('products', this)">
+        <i class="fas fa-box"></i> Products
+      </a>
+      <a class="nav-item" onclick="switchTab('orders', this)">
+        <i class="fas fa-shopping-bag"></i> Orders
+        <span class="badge">5</span>
+      </a>
+      <a class="nav-item" onclick="switchTab('customers', this)">
+        <i class="fas fa-users"></i> Customers
+      </a>
+      <div class="nav-label">Management</div>
+      <a class="nav-item" onclick="switchTab('categories', this)">
+        <i class="fas fa-tags"></i> Categories
+      </a>
+      <a class="nav-item" onclick="switchTab('reports', this)">
+        <i class="fas fa-chart-bar"></i> Reports
+      </a>
+    </nav>
+    <div class="sidebar-footer">
+      <a class="nav-item" href="index.html">
+        <i class="fas fa-arrow-left"></i> Back to Store
+      </a>
+      <a class="nav-item" onclick="confirmLogout()">
+        <i class="fas fa-sign-out-alt"></i> Logout
+      </a>
+    </div>
+  </aside>
+
+  <!-- Main -->
+  <div class="main">
+    <!-- Mobile toggle -->
+    <button class="mobile-toggle" onclick="toggleSidebar()">
+      <i class="fas fa-bars"></i>
+    </button>
+
+    <!-- Top Bar -->
+    <div class="topbar">
+      <div class="topbar-left">
+        <h1 id="pageTitle">Dashboard</h1>
+        <p id="pageSubtitle">Welcome back, Admin! Here's what's happening today.</p>
+      </div>
+      <div class="topbar-right">
+        <button class="icon-btn"><i class="fas fa-bell"></i><span class="dot"></span></button>
+        <div class="admin-profile">
+          <img src="https://ui-avatars.com/api/?name=Admin&background=2e7d32&color=fff&size=34" alt="Admin">
+          <span>Admin</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Overview Tab -->
+    <div class="tab-content active" id="tab-overview">
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div class="stat-icon green"><i class="fas fa-box"></i></div>
+          <div class="stat-value">48</div>
+          <div class="stat-label">Total Products</div>
+          <div class="stat-change up"><i class="fas fa-arrow-up"></i> 12% this month</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon orange"><i class="fas fa-shopping-bag"></i></div>
+          <div class="stat-value">156</div>
+          <div class="stat-label">Total Orders</div>
+          <div class="stat-change up"><i class="fas fa-arrow-up"></i> 8% this week</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon blue"><i class="fas fa-dollar-sign"></i></div>
+          <div class="stat-value">$12,845</div>
+          <div class="stat-label">Revenue</div>
+          <div class="stat-change up"><i class="fas fa-arrow-up"></i> 23% this month</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon red"><i class="fas fa-users"></i></div>
+          <div class="stat-value">342</div>
+          <div class="stat-label">Total Customers</div>
+          <div class="stat-change up"><i class="fas fa-arrow-up"></i> 15% this month</div>
+        </div>
+      </div>
+
+      <!-- Recent Orders -->
+      <div class="card">
+        <div class="card-header">
+          <h3>Recent Orders</h3>
+          <button class="btn btn-primary" onclick="switchTab('orders', document.querySelector('[onclick*=\"orders\"]'))">View All</button>
+        </div>
+        <div class="card-body">
+          <table id="ordersTable">
+            <thead>
+              <tr>
+                <th>Order ID</th>
+                <th>Customer</th>
+                <th>Product</th>
+                <th>Date</th>
+                <th>Total</th>
+                <th>Status</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody id="ordersTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Top Products -->
+      <div class="card">
+        <div class="card-header">
+          <h3>Top Selling Products</h3>
+        </div>
+        <div class="card-body">
+          <table>
+            <thead>
+              <tr><th>Product</th><th>Category</th><th>Price</th><th>Sold</th><th>Revenue</th></tr>
+            </thead>
+            <tbody>
+              <tr><td data-label="Product"><div class="table-product"><img src="images/apples.webp" alt=""><span>Fresh Organic Apples</span></div></td><td data-label="Category">Fruits</td><td data-label="Price">$4.99</td><td data-label="Sold">234</td><td data-label="Revenue">$1,167</td></tr>
+              <tr><td data-label="Product"><div class="table-product"><img src="images/chicken.webp" alt=""><span>Chicken Breast 500g</span></div></td><td data-label="Category">Meat</td><td data-label="Price">$7.99</td><td data-label="Sold">187</td><td data-label="Revenue">$1,494</td></tr>
+              <tr><td data-label="Product"><div class="table-product"><img src="images/milk.webp" alt=""><span>Fresh Whole Milk 1L</span></div></td><td data-label="Category">Dairy</td><td data-label="Price">$3.99</td><td data-label="Sold">165</td><td data-label="Revenue">$658</td></tr>
+              <tr><td data-label="Product"><div class="table-product"><img src="images/bread.webp" alt=""><span>Sourdough Bread Loaf</span></div></td><td data-label="Category">Bakery</td><td data-label="Price">$4.49</td><td data-label="Sold">142</td><td data-label="Revenue">$637</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- Products Tab -->
+    <div class="tab-content" id="tab-products">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:20px;flex-wrap:wrap;gap:10px;">
+        <h2 style="font-size:20px;">Manage Products</h2>
+        <button class="btn btn-primary" onclick="openProductModal()"><i class="fas fa-plus"></i> Add Product</button>
+      </div>
+      <div class="admin-product-grid" id="adminProductGrid"></div>
+    </div>
+
+    <!-- Orders Tab -->
+    <div class="tab-content" id="tab-orders">
+      <h2 style="font-size:20px;margin-bottom:20px;">All Orders</h2>
+      <div class="card">
+        <div class="card-body">
+          <table>
+            <thead>
+              <tr><th>Order ID</th><th>Customer</th><th>Items</th><th>Date</th><th>Total</th><th>Status</th><th>Action</th></tr>
+            </thead>
+            <tbody id="allOrdersBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- Customers Tab -->
+    <div class="tab-content" id="tab-customers">
+      <h2 style="font-size:20px;margin-bottom:20px;">Customers</h2>
+      <div class="card">
+        <div class="card-body">
+          <table>
+            <thead>
+              <tr><th>Name</th><th>Email</th><th>Orders</th><th>Spent</th><th>Joined</th><th>Status</th></tr>
+            </thead>
+            <tbody>
+              <tr><td data-label="Name"><strong>Sarah Johnson</strong></td><td data-label="Email">sarah@email.com</td><td data-label="Orders">12</td><td data-label="Spent">$284.50</td><td data-label="Joined">Jan 2026</td><td data-label="Status"><span class="status delivered">Active</span></td></tr>
+              <tr><td data-label="Name"><strong>Mike Chen</strong></td><td data-label="Email">mike@email.com</td><td data-label="Orders">8</td><td data-label="Spent">$156.20</td><td data-label="Joined">Mar 2026</td><td data-label="Status"><span class="status delivered">Active</span></td></tr>
+              <tr><td data-label="Name"><strong>Emily Davis</strong></td><td data-label="Email">emily@email.com</td><td data-label="Orders">5</td><td data-label="Spent">$89.75</td><td data-label="Joined">Apr 2026</td><td data-label="Status"><span class="status pending">Inactive</span></td></tr>
+              <tr><td data-label="Name"><strong>James Wilson</strong></td><td data-label="Email">james@email.com</td><td data-label="Orders">15</td><td data-label="Spent">$412.30</td><td data-label="Joined">Dec 2025</td><td data-label="Status"><span class="status delivered">Active</span></td></tr>
+              <tr><td data-label="Name"><strong>Lisa Brown</strong></td><td data-label="Email">lisa@email.com</td><td data-label="Orders">3</td><td data-label="Spent">$45.00</td><td data-label="Joined">May 2026</td><td data-label="Status"><span class="status delivered">Active</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- Categories Tab -->
+    <div class="tab-content" id="tab-categories">
+      <h2 style="font-size:20px;margin-bottom:20px;">Categories</h2>
+      <div class="card">
+        <div class="card-body">
+          <table>
+            <thead>
+              <tr><th>Category</th><th>Products</th><th>Total Sales</th><th>Status</th><th>Action</th></tr>
+            </thead>
+            <tbody>
+              <tr><td data-label="Category"><strong>Fruits</strong></td><td data-label="Products">12</td><td data-label="Sales">$4,230</td><td data-label="Status"><span class="status delivered">Active</span></td><td data-label="Action"><button class="action-btn">Edit</button></td></tr>
+              <tr><td data-label="Category"><strong>Vegetables</strong></td><td data-label="Products">10</td><td data-label="Sales">$3,150</td><td data-label="Status"><span class="status delivered">Active</span></td><td data-label="Action"><button class="action-btn">Edit</button></td></tr>
+              <tr><td data-label="Category"><strong>Dairy & Eggs</strong></td><td data-label="Products">8</td><td data-label="Sales">$2,890</td><td data-label="Status"><span class="status delivered">Active</span></td><td data-label="Action"><button class="action-btn">Edit</button></td></tr>
+              <tr><td data-label="Category"><strong>Bakery</strong></td><td data-label="Products">6</td><td data-label="Sales">$1,950</td><td data-label="Status"><span class="status delivered">Active</span></td><td data-label="Action"><button class="action-btn">Edit</button></td></tr>
+              <tr><td data-label="Category"><strong>Meat & Seafood</strong></td><td data-label="Products">7</td><td data-label="Sales">$4,560</td><td data-label="Status"><span class="status delivered">Active</span></td><td data-label="Action"><button class="action-btn">Edit</button></td></tr>
+              <tr><td data-label="Category"><strong>Beverages</strong></td><td data-label="Products">5</td><td data-label="Sales">$1,120</td><td data-label="Status"><span class="status pending">Inactive</span></td><td data-label="Action"><button class="action-btn">Edit</button></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- Reports Tab -->
+    <div class="tab-content" id="tab-reports">
+      <h2 style="font-size:20px;margin-bottom:20px;">Sales Reports</h2>
+      <div class="stats-grid">
+        <div class="stat-card"><div class="stat-icon blue"><i class="fas fa-calendar-week"></i></div><div class="stat-value">$3,240</div><div class="stat-label">This Week</div></div>
+        <div class="stat-card"><div class="stat-icon green"><i class="fas fa-calendar-alt"></i></div><div class="stat-value">$12,845</div><div class="stat-label">This Month</div></div>
+        <div class="stat-card"><div class="stat-icon orange"><i class="fas fa-chart-line"></i></div><div class="stat-value">$48,200</div><div class="stat-label">This Quarter</div></div>
+        <div class="stat-card"><div class="stat-icon red"><i class="fas fa-coins"></i></div><div class="stat-value">$156,800</div><div class="stat-label">Total Revenue</div></div>
+      </div>
+      <div class="card">
+        <div class="card-header"><h3>Monthly Revenue</h3></div>
+        <div class="card-body">
+          <table>
+            <thead><tr><th>Month</th><th>Orders</th><th>Revenue</th><th>Growth</th></tr></thead>
+            <tbody>
+              <tr><td data-label="Month">January</td><td data-label="Orders">98</td><td data-label="Revenue">$8,450</td><td data-label="Growth"><span class="stat-change up"><i class="fas fa-arrow-up"></i> 5%</span></td></tr>
+              <tr><td data-label="Month">February</td><td data-label="Orders">112</td><td data-label="Revenue">$9,230</td><td data-label="Growth"><span class="stat-change up"><i class="fas fa-arrow-up"></i> 9%</span></td></tr>
+              <tr><td data-label="Month">March</td><td data-label="Orders">134</td><td data-label="Revenue">$11,200</td><td data-label="Growth"><span class="stat-change up"><i class="fas fa-arrow-up"></i> 21%</span></td></tr>
+              <tr><td data-label="Month">April</td><td data-label="Orders">145</td><td data-label="Revenue">$12,400</td><td data-label="Growth"><span class="stat-change up"><i class="fas fa-arrow-up"></i> 11%</span></td></tr>
+              <tr><td data-label="Month">May</td><td data-label="Orders">156</td><td data-label="Revenue">$12,845</td><td data-label="Growth"><span class="stat-change up"><i class="fas fa-arrow-up"></i> 4%</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Product Modal -->
+  <div class="dashboard-modal" id="productModal">
+    <div class="modal-box">
+      <button class="close-btn" onclick="closeProductModal()">&times;</button>
+      <h2 id="productModalTitle">Add Product</h2>
+      <form onsubmit="saveProduct(event)">
+        <input type="hidden" id="editProductId">
+        <div class="form-group">
+          <label>Product Name</label>
+          <input type="text" id="prodName" required>
+        </div>
+        <div class="form-group">
+          <label>Category</label>
+          <select id="prodCategory" required>
+            <option value="">Select Category</option>
+            <option value="Fruits">Fruits</option>
+            <option value="Vegetables">Vegetables</option>
+            <option value="Dairy">Dairy & Eggs</option>
+            <option value="Bakery">Bakery</option>
+            <option value="Meat">Meat & Seafood</option>
+            <option value="Beverages">Beverages</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Price ($)</label>
+          <input type="number" id="prodPrice" step="0.01" min="0" required>
+        </div>
+        <div class="form-group">
+          <label>Old Price ($) - optional</label>
+          <input type="number" id="prodOldPrice" step="0.01" min="0">
+        </div>
+        <div class="form-group">
+          <label>Description</label>
+          <textarea id="prodDesc" required></textarea>
+        </div>
+        <div class="form-group">
+          <label>Image URL</label>
+          <input type="text" id="prodImage" placeholder="images/product.webp" required>
+        </div>
+        <div class="form-group">
+          <label>Badge (optional)</label>
+          <input type="text" id="prodBadge" placeholder="Sale, Organic, etc.">
+        </div>
+        <div class="form-actions">
+          <button type="submit" class="btn btn-primary">Save Product</button>
+          <button type="button" class="btn btn-secondary" onclick="closeProductModal()">Cancel</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="js/auth.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const user = requireAuth('admin');
+    });
+  </script>
+  <script src="js/admin.js"></script>
+</body>
+</html>

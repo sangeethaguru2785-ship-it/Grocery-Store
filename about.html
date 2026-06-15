@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>About Us - Stackly</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    .page-banner {
+      background: linear-gradient(135deg, #e8f5e9 0%, #f1f8e9 100%);
+      padding: 50px 0;
+      text-align: center;
+    }
+    .page-banner h1 { font-size: 36px; font-weight: 800; margin-bottom: 8px; }
+    .page-banner p { color: var(--text-light); font-size: 16px; }
+    .about-page { padding: 60px 0; }
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 50px;
+      align-items: center;
+      margin-bottom: 60px;
+    }
+    .about-text h2 { font-size: 32px; font-weight: 700; margin-bottom: 15px; }
+    .about-text p { color: var(--text-light); font-size: 15px; line-height: 1.8; margin-bottom: 15px; }
+    .about-image img { width: 100%; border-radius: var(--radius); box-shadow: var(--shadow); }
+    .values-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 25px;
+      margin-top: 40px;
+    }
+    .value-card {
+      background: var(--white);
+      border-radius: var(--radius);
+      padding: 30px;
+      text-align: center;
+      box-shadow: var(--shadow);
+      transition: var(--transition);
+    }
+    .value-card:hover { transform: translateY(-5px); box-shadow: var(--shadow-hover); }
+    .value-card i { font-size: 36px; color: var(--primary); margin-bottom: 15px; }
+    .value-card h3 { font-size: 18px; margin-bottom: 8px; }
+    .value-card p { font-size: 13px; color: var(--text-light); }
+    .stats-bar {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 20px;
+      background: var(--white);
+      border-radius: var(--radius);
+      padding: 40px;
+      box-shadow: var(--shadow);
+      margin-top: 60px;
+    }
+    .stat-item { text-align: center; }
+    .stat-item span { font-size: 32px; font-weight: 800; color: var(--primary); display: block; }
+    .stat-item label { font-size: 14px; color: var(--text-light); }
+    .team-section { margin-top: 60px; }
+    .team-section h2 { font-size: 28px; text-align: center; margin-bottom: 40px; }
+    .team-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+      gap: 30px;
+    }
+    .team-card { text-align: center; }
+    .team-card img {
+      width: 120px;
+      height: 120px;
+      border-radius: 50%;
+      object-fit: cover;
+      margin-bottom: 12px;
+      box-shadow: var(--shadow);
+    }
+    .team-card h4 { font-size: 16px; }
+    .team-card p { font-size: 13px; color: var(--text-light); }
+    @media (max-width: 768px) {
+      .page-banner { padding: 35px 0; }
+      .page-banner h1 { font-size: 28px; }
+      .about-page { padding: 40px 0; }
+      .about-grid { grid-template-columns: 1fr; gap: 30px; }
+      .about-text h2 { font-size: 26px; }
+      .stats-bar { grid-template-columns: repeat(2, 1fr); gap: 16px; padding: 25px; }
+      .stat-item span { font-size: 26px; }
+      .values-grid { grid-template-columns: 1fr 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="header">
+    <div class="container">
+      <div class="header-top">
+        <div class="logo"><img src="images/logo.webp" alt="Stackly"></div>
+        <div class="search-bar">
+          <i class="fas fa-search"></i>
+          <input type="text" id="searchInput" placeholder="Search fresh groceries..." oninput="filterProducts()">
+        </div>
+        <div class="header-actions">
+          <div class="cart-icon" onclick="toggleCart()">
+            <i class="fas fa-shopping-cart"></i>
+            <span id="cartCount">0</span>
+          </div>
+          <div class="user-dropdown">
+            <i class="fas fa-user" onclick="toggleUserMenu()"></i>
+            <div class="dropdown-menu" id="userMenu"></div>
+          </div>
+          <div class="menu-toggle" onclick="toggleMenu()">
+            <i class="fas fa-bars"></i>
+          </div>
+        </div>
+      </div>
+      <nav class="nav" id="mainNav">
+        <a href="index.html">Home</a>
+        <a href="products.html">Products</a>
+        <a href="categories.html">Categories</a>
+        <a href="deals.html">Deals</a>
+        <a href="about.html" class="active">About Us</a>
+        <a href="contact.html">Contact</a>
+        <div class="nav-auth" id="navAuth">
+          <a href="login.html" class="nav-login-btn"><i class="fas fa-sign-in-alt"></i> Login</a>
+          <a href="register.html" class="nav-register-btn"><i class="fas fa-user-plus"></i> Register</a>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <section class="page-banner">
+    <div class="container scroll-animate" data-anim="fadeInUp">
+      <h1>About Stackly</h1>
+      <p>Your trusted partner for fresh, organic groceries delivered with care</p>
+    </div>
+  </section>
+
+  <section class="about-page">
+    <div class="container">
+      <div class="about-grid">
+        <div class="about-text scroll-animate" data-anim="fadeInLeft">
+          <h2>Our Story</h2>
+          <p>Founded in 2023, Stackly started with a simple mission: to make fresh, organic groceries accessible to everyone. What began as a small farmers' market stall has grown into a trusted online grocery platform serving thousands of happy customers.</p>
+          <p>We partner directly with local farmers and trusted suppliers to bring you the freshest fruits, vegetables, dairy, meat, and artisanal products. Every item in our store is carefully selected to ensure the highest quality and freshness.</p>
+          <p>We believe that healthy eating should be convenient, affordable, and enjoyable. That's why we're committed to delivering farm-fresh goodness right to your doorstep.</p>
+        </div>
+        <div class="about-image scroll-animate" data-anim="fadeInRight" data-delay="0.2s">
+          <img src="images/deal.webp" alt="Our Story">
+        </div>
+      </div>
+
+      <div class="section-header scroll-animate" data-anim="fadeInUp">
+        <h2>Our Values</h2>
+        <p>What drives us every day</p>
+      </div>
+      <div class="values-grid stagger-children">
+        <div class="value-card">
+          <i class="fas fa-leaf"></i>
+          <h3>Fresh & Organic</h3>
+          <p>We source only the freshest organic produce from trusted local farmers and suppliers.</p>
+        </div>
+        <div class="value-card">
+          <i class="fas fa-heart"></i>
+          <h3>Customer First</h3>
+          <p>Your satisfaction is our top priority. We go above and beyond to ensure a great experience.</p>
+        </div>
+        <div class="value-card">
+          <i class="fas fa-globe-americas"></i>
+          <h3>Sustainability</h3>
+          <p>We're committed to eco-friendly practices, from plastic-free packaging to carbon-neutral delivery.</p>
+        </div>
+        <div class="value-card">
+          <i class="fas fa-handshake"></i>
+          <h3>Community</h3>
+          <p>We support local farmers and give back to the communities we serve.</p>
+        </div>
+      </div>
+
+      <div class="stats-bar scroll-animate" data-anim="fadeInUp">
+        <div class="stat-item">
+          <span>5K+</span>
+          <label>Happy Customers</label>
+        </div>
+        <div class="stat-item">
+          <span>200+</span>
+          <label>Products</label>
+        </div>
+        <div class="stat-item">
+          <span>50+</span>
+          <label>Local Farmers</label>
+        </div>
+        <div class="stat-item">
+          <span>99%</span>
+          <label>Satisfaction Rate</label>
+        </div>
+      </div>
+
+      <div class="team-section scroll-animate" data-anim="fadeInUp">
+        <h2>Meet Our Team</h2>
+        <div class="team-grid stagger-children">
+          <div class="team-card">
+            <img src="https://ui-avatars.com/api/?name=Jane+Doe&background=2e7d32&color=fff&size=120" alt="Jane Doe">
+            <h4>Jane Doe</h4>
+            <p>Founder & CEO</p>
+          </div>
+          <div class="team-card">
+            <img src="https://ui-avatars.com/api/?name=John+Smith&background=1b5e20&color=fff&size=120" alt="John Smith">
+            <h4>John Smith</h4>
+            <p>Head of Operations</p>
+          </div>
+          <div class="team-card">
+            <img src="https://ui-avatars.com/api/?name=Emily+Davis&background=4caf50&color=fff&size=120" alt="Emily Davis">
+            <h4>Emily Davis</h4>
+            <p>Quality Control</p>
+          </div>
+          <div class="team-card">
+            <img src="https://ui-avatars.com/api/?name=Mike+Chen&background=2e7d32&color=fff&size=120" alt="Mike Chen">
+            <h4>Mike Chen</h4>
+            <p>Delivery Manager</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="container scroll-animate" data-anim="fadeInUp">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <div class="logo"><img src="images/logo.webp" alt="Stackly"></div>
+          <p>Your trusted online grocery store. Fresh, organic, and delivered with care.</p>
+          <div class="social">
+            <a href="404.html"><i class="fab fa-facebook"></i></a>
+            <a href="404.html"><i class="fab fa-instagram"></i></a>
+            <a href="404.html"><i class="fab fa-twitter"></i></a>
+            <a href="404.html"><i class="fab fa-whatsapp"></i></a>
+          </div>
+        </div>
+        <div class="footer-col">
+          <h4>Quick Links</h4>
+          <a href="index.html">Home</a>
+          <a href="products.html">Products</a>
+          <a href="categories.html">Categories</a>
+          <a href="about.html">About Us</a>
+          <a href="contact.html">Contact</a>
+        </div>
+        <div class="footer-col">
+          <h4>Customer Service</h4>
+          <a href="#">Help Center</a>
+          <a href="#">Returns</a>
+          <a href="#">Shipping Info</a>
+          <a href="#">Privacy Policy</a>
+        </div>
+        <div class="footer-col">
+          <h4>Contact Us</h4>
+          <p><i class="fas fa-phone"></i> +1 234 567 890</p>
+          <p><i class="fas fa-envelope"></i> hello@Stackly.com</p>
+          <p><i class="fas fa-map-marker-alt"></i> 123 Market St, Food City</p>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2026 Stackly. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <div class="cart-overlay" id="cartOverlay" onclick="toggleCart()"></div>
+  <div class="cart-sidebar" id="cartSidebar">
+    <div class="cart-header">
+      <h2>Your Cart</h2>
+      <button class="close-btn" onclick="toggleCart()">&times;</button>
+    </div>
+    <div class="cart-items" id="cartItems">
+      <p class="empty-cart">Your cart is empty</p>
+    </div>
+    <div class="cart-footer">
+      <div class="cart-total">
+        <span>Total:</span>
+        <span id="cartTotal">$0.00</span>
+      </div>
+      <button class="btn btn-primary" onclick="checkout()">Checkout</button>
+    </div>
+  </div>
+
+  <div class="modal-overlay" id="modalOverlay" onclick="closeModal()"></div>
+  <div class="modal" id="productModal">
+    <button class="close-btn" onclick="closeModal()">&times;</button>
+    <div class="modal-content">
+      <img id="modalImg" src="" alt="">
+      <div class="modal-info">
+        <span class="modal-category" id="modalCategory"></span>
+        <h2 id="modalTitle"></h2>
+        <p id="modalDesc"></p>
+        <div class="modal-price">
+          <span class="current-price" id="modalPrice"></span>
+          <span class="old-price" id="modalOldPrice"></span>
+        </div>
+        <div class="quantity-control">
+          <button onclick="changeQty(-1)">-</button>
+          <span id="modalQty">1</span>
+          <button onclick="changeQty(1)">+</button>
+        </div>
+        <button class="btn btn-primary" onclick="addFromModal()">Add to Cart</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/auth.js"></script>
+  <script src="js/script.js"></script>
+</body>
+</html>

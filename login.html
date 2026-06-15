@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login - Stackly</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link rel="stylesheet" href="css/auth.css">
+</head>
+<body>
+  <div class="auth-page">
+    <div class="auth-box">
+      <div class="auth-side">
+        <div class="auth-side-content">
+          <i class="fas fa-leaf"></i><h2>Stackly</h2>
+          <p>Fresh & organic groceries delivered to your doorstep.</p>
+          <div class="auth-testimonial">
+            <i class="fas fa-quote-left"></i>
+            <p>"The freshest groceries I've ever ordered! Highly recommend."</p>
+            <span>- Sarah J.</span>
+          </div>
+        </div>
+      </div>
+      <div class="auth-form">
+        <a href="index.html" class="auth-logo"><i class="fas fa-leaf"></i> Stackly</a>
+        <h1>Welcome Back</h1>
+        <p class="auth-subtitle">Sign in to your account</p>
+
+        <div id="loginError" class="auth-error"></div>
+
+        <form onsubmit="handleLogin(event)">
+          <div class="auth-field">
+            <label>Email Address</label>
+            <div class="input-group">
+              <i class="fas fa-envelope"></i>
+              <input type="email" id="loginEmail" placeholder="you@email.com" required>
+            </div>
+          </div>
+
+          <div class="auth-field">
+            <label>Password</label>
+            <div class="input-group">
+              <i class="fas fa-lock"></i>
+              <input type="password" id="loginPassword" placeholder="Enter your password" required>
+            </div>
+          </div>
+
+          <div class="auth-field">
+            <label>Login as</label>
+            <div class="role-selector">
+              <label class="role-option">
+                <input type="radio" name="loginRole" value="customer">
+                <span class="role-card">
+                  <i class="fas fa-user"></i>
+                  <span>Customer</span>
+                </span>
+              </label>
+              <label class="role-option">
+                <input type="radio" name="loginRole" value="admin">
+                <span class="role-card">
+                  <i class="fas fa-shield-alt"></i>
+                  <span>Admin</span>
+                </span>
+              </label>
+            </div>
+          </div>
+
+          <button type="submit" class="auth-btn">Sign In</button>
+        </form>
+
+        <p class="auth-switch">
+          Don't have an account? <a href="register.html">Create one</a>
+        </p>
+
+        <a href="index.html" class="auth-home-link"><i class="fas fa-arrow-left"></i> Back to Home</a>
+
+        <div class="auth-demo">
+          <strong>Demo Credentials</strong>
+          <div><span>Admin:</span> admin@Stackly.com / admin123</div>
+          <div><span>Customer:</span> customer@Stackly.com / customer123</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/auth.js"></script>
+</body>
+</html>

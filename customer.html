@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Account - Stackly</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link rel="stylesheet" href="css/dashboard.css">
+</head>
+<body>
+
+  <!-- Sidebar -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-brand">
+      <i class="fas fa-leaf"></i><div><h2>Stackly</h2></div>
+      <span>Account</span>
+    </div>
+    <nav class="sidebar-nav">
+      <div class="nav-label">My Account</div>
+      <a class="nav-item active" onclick="switchTab('overview', this)">
+        <i class="fas fa-th-large"></i> Dashboard
+      </a>
+      <a class="nav-item" onclick="switchTab('orders', this)">
+        <i class="fas fa-shopping-bag"></i> My Orders
+        <span class="badge">3</span>
+      </a>
+      <a class="nav-item" onclick="switchTab('wishlist', this)">
+        <i class="fas fa-heart"></i> Wishlist
+      </a>
+      <a class="nav-item" onclick="switchTab('profile', this)">
+        <i class="fas fa-user"></i> My Profile
+      </a>
+      <a class="nav-item" onclick="switchTab('addresses', this)">
+        <i class="fas fa-map-marker-alt"></i> Addresses
+      </a>
+    </nav>
+    <div class="sidebar-footer">
+      <a class="nav-item" href="index.html">
+        <i class="fas fa-arrow-left"></i> Back to Store
+      </a>
+      <a class="nav-item" onclick="confirmLogout()">
+        <i class="fas fa-sign-out-alt"></i> Logout
+      </a>
+    </div>
+  </aside>
+
+  <!-- Main -->
+  <div class="main">
+    <button class="mobile-toggle" onclick="toggleSidebar()">
+      <i class="fas fa-bars"></i>
+    </button>
+
+    <div class="topbar">
+      <div class="topbar-left">
+        <h1 id="pageTitle">My Dashboard</h1>
+        <p id="pageSubtitle">Welcome back, Sarah! Here's your order summary.</p>
+      </div>
+      <div class="topbar-right">
+        <button class="icon-btn"><i class="fas fa-bell"></i><span class="dot"></span></button>
+        <div class="admin-profile">
+          <img src="https://ui-avatars.com/api/?name=Sarah+Johnson&background=2e7d32&color=fff&size=34" alt="Profile">
+          <span>Sarah</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Overview Tab -->
+    <div class="tab-content active" id="tab-overview">
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div class="stat-icon green"><i class="fas fa-shopping-bag"></i></div>
+          <div class="stat-value">8</div>
+          <div class="stat-label">Total Orders</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon orange"><i class="fas fa-truck"></i></div>
+          <div class="stat-value">2</div>
+          <div class="stat-label">In Transit</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon blue"><i class="fas fa-heart"></i></div>
+          <div class="stat-value">5</div>
+          <div class="stat-label">Wishlist Items</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon red"><i class="fas fa-dollar-sign"></i></div>
+          <div class="stat-value">$284</div>
+          <div class="stat-label">Total Spent</div>
+        </div>
+      </div>
+
+      <!-- Recent Orders -->
+      <div class="card">
+        <div class="card-header">
+          <h3>Recent Orders</h3>
+          <button class="btn btn-primary" onclick="switchTab('orders', document.querySelector('[onclick*=\"orders\"]'))">View All</button>
+        </div>
+        <div class="card-body" id="customerRecentOrders"></div>
+      </div>
+    </div>
+
+    <!-- Orders Tab -->
+    <div class="tab-content" id="tab-orders">
+      <h2 style="font-size:20px;margin-bottom:20px;">My Orders</h2>
+      <div id="customerAllOrders"></div>
+    </div>
+
+    <!-- Wishlist Tab -->
+    <div class="tab-content" id="tab-wishlist">
+      <h2 style="font-size:20px;margin-bottom:20px;">My Wishlist</h2>
+      <div class="admin-product-grid" id="wishlistGrid">
+        <div class="admin-product-card">
+          <img src="images/apples.webp" alt="">
+          <div class="card-info">
+            <h4>Fresh Organic Apples</h4>
+            <div class="category-tag">Fruits</div>
+            <div class="price">$4.99</div>
+          </div>
+          <div class="card-actions">
+            <button class="action-btn btn-primary" style="flex:1;border:none;color:white;background:var(--primary);padding:8px;">Add to Cart</button>
+            <button class="action-btn danger"><i class="fas fa-trash"></i></button>
+          </div>
+        </div>
+        <div class="admin-product-card">
+          <img src="images/salmon.webp" alt="">
+          <div class="card-info">
+            <h4>Fresh Atlantic Salmon</h4>
+            <div class="category-tag">Meat & Seafood</div>
+            <div class="price">$12.99</div>
+          </div>
+          <div class="card-actions">
+            <button class="action-btn btn-primary" style="flex:1;border:none;color:white;background:var(--primary);padding:8px;">Add to Cart</button>
+            <button class="action-btn danger"><i class="fas fa-trash"></i></button>
+          </div>
+        </div>
+        <div class="admin-product-card">
+          <img src="images/greentea.webp" alt="">
+          <div class="card-info">
+            <h4>Green Tea 20 Bags</h4>
+            <div class="category-tag">Beverages</div>
+            <div class="price">$3.99</div>
+          </div>
+          <div class="card-actions">
+            <button class="action-btn btn-primary" style="flex:1;border:none;color:white;background:var(--primary);padding:8px;">Add to Cart</button>
+            <button class="action-btn danger"><i class="fas fa-trash"></i></button>
+          </div>
+        </div>
+        <div class="admin-product-card">
+          <img src="images/muffins.webp" alt="">
+          <div class="card-info">
+            <h4>Blueberry Muffins (4pk)</h4>
+            <div class="category-tag">Bakery</div>
+            <div class="price">$5.99</div>
+          </div>
+          <div class="card-actions">
+            <button class="action-btn btn-primary" style="flex:1;border:none;color:white;background:var(--primary);padding:8px;">Add to Cart</button>
+            <button class="action-btn danger"><i class="fas fa-trash"></i></button>
+          </div>
+        </div>
+        <div class="admin-product-card">
+          <img src="images/milk.webp" alt="">
+          <div class="card-info">
+            <h4>Fresh Whole Milk 1L</h4>
+            <div class="category-tag">Dairy</div>
+            <div class="price">$3.99</div>
+          </div>
+          <div class="card-actions">
+            <button class="action-btn btn-primary" style="flex:1;border:none;color:white;background:var(--primary);padding:8px;">Add to Cart</button>
+            <button class="action-btn danger"><i class="fas fa-trash"></i></button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Profile Tab -->
+    <div class="tab-content" id="tab-profile">
+      <div class="profile-layout">
+        <div class="profile-card">
+          <img src="https://ui-avatars.com/api/?name=Sarah+Johnson&background=2e7d32&color=fff&size=100" alt="">
+          <h2>Sarah Johnson</h2>
+          <p>sarah.johnson@email.com</p>
+          <span class="profile-email"><i class="fas fa-check-circle"></i> Verified</span>
+        </div>
+        <div class="card" style="flex:1;">
+          <div class="card-header"><h3>Personal Information</h3></div>
+          <div class="card-body">
+            <div class="info-grid">
+              <div class="info-field">
+                <label>First Name</label>
+                <input type="text" value="Sarah" disabled>
+              </div>
+              <div class="info-field">
+                <label>Last Name</label>
+                <input type="text" value="Johnson" disabled>
+              </div>
+              <div class="info-field">
+                <label>Email</label>
+                <input type="email" value="sarah.johnson@email.com" disabled>
+              </div>
+              <div class="info-field">
+                <label>Phone</label>
+                <input type="tel" value="+1 (555) 123-4567" disabled>
+              </div>
+            </div>
+            <div style="margin-top:16px;">
+              <button class="btn btn-primary"><i class="fas fa-edit"></i> Edit Profile</button>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="card" style="margin-top:24px;">
+        <div class="card-header"><h3>Change Password</h3></div>
+        <div class="card-body">
+          <form onsubmit="event.preventDefault(); alert('Password updated!')" style="max-width:400px;">
+            <div class="form-group">
+              <label>Current Password</label>
+              <input type="password" required>
+            </div>
+            <div class="form-group">
+              <label>New Password</label>
+              <input type="password" required>
+            </div>
+            <div class="form-group">
+              <label>Confirm New Password</label>
+              <input type="password" required>
+            </div>
+            <button type="submit" class="btn btn-primary">Update Password</button>
+          </form>
+        </div>
+      </div>
+    </div>
+
+    <!-- Addresses Tab -->
+    <div class="tab-content" id="tab-addresses">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:20px;flex-wrap:wrap;gap:10px;">
+        <h2 style="font-size:20px;">Saved Addresses</h2>
+        <button class="btn btn-primary" onclick="alert('Add address form would open')"><i class="fas fa-plus"></i> Add Address</button>
+      </div>
+      <div class="address-grid">
+        <div class="card" style="margin:0;">
+          <div class="card-body">
+            <h4 style="margin-bottom:8px;"><i class="fas fa-home" style="color:var(--primary);margin-right:8px;"></i> Home</h4>
+            <p style="color:var(--text-light);font-size:14px;margin-bottom:12px;">
+              123 Main Street, Apt 4B<br>
+              New York, NY 10001<br>
+              United States
+            </p>
+            <span class="status delivered" style="margin-bottom:8px;display:inline-block;">Default</span>
+            <div style="margin-top:12px;">
+              <button class="action-btn">Edit</button>
+              <button class="action-btn danger">Delete</button>
+            </div>
+          </div>
+        </div>
+        <div class="card" style="margin:0;">
+          <div class="card-body">
+            <h4 style="margin-bottom:8px;"><i class="fas fa-briefcase" style="color:var(--accent);margin-right:8px;"></i> Office</h4>
+            <p style="color:var(--text-light);font-size:14px;margin-bottom:12px;">
+              456 Business Ave, Suite 200<br>
+              New York, NY 10005<br>
+              United States
+            </p>
+            <div style="margin-top:12px;">
+              <button class="action-btn">Edit</button>
+              <button class="action-btn danger">Delete</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/auth.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const user = requireAuth('customer');
+    });
+  </script>
+  <script src="js/customer.js"></script>
+</body>
+</html>

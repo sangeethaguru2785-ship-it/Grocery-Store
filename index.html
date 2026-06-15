@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Stackly - Online Grocery Store</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- Header -->
+  <header class="header">
+    <div class="container">
+      <div class="header-top">
+        <div class="logo"><img src="images/logo.webp" alt="Stackly"></div>
+        <div class="search-bar">
+          <i class="fas fa-search"></i>
+          <input type="text" id="searchInput" placeholder="Search fresh groceries..." oninput="filterProducts()">
+        </div>
+        <div class="header-actions">
+          <div class="cart-icon" onclick="toggleCart()">
+            <i class="fas fa-shopping-cart"></i>
+            <span id="cartCount">0</span>
+          </div>
+          <div class="user-dropdown">
+            <i class="fas fa-user" onclick="toggleUserMenu()"></i>
+            <div class="dropdown-menu" id="userMenu"></div>
+          </div>
+          <div class="menu-toggle" onclick="toggleMenu()">
+            <i class="fas fa-bars"></i>
+          </div>
+        </div>
+      </div>
+      <nav class="nav" id="mainNav">
+        <a href="index.html" class="active">Home</a>
+        <a href="products.html">Products</a>
+        <a href="categories.html">Categories</a>
+        <a href="deals.html">Deals</a>
+        <a href="about.html">About Us</a>
+        <a href="contact.html">Contact</a>
+        <div class="nav-auth" id="navAuth">
+          <a href="login.html" class="nav-login-btn"><i class="fas fa-sign-in-alt"></i> Login</a>
+          <a href="register.html" class="nav-register-btn"><i class="fas fa-user-plus"></i> Register</a>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero" id="home">
+    <div class="container">
+      <div class="hero-content scroll-animate" data-anim="fadeInUp" data-delay="0.1s">
+        <span class="badge">Fresh from the Farm</span>
+        <h1>Fresh & Organic<br>Groceries for You</h1>
+        <p>Shop the freshest fruits, vegetables, and organic products delivered straight to your doorstep.</p>
+        <a href="#products" class="btn btn-primary">Shop Now <i class="fas fa-arrow-right"></i></a>
+      </div>
+      <div class="hero-image scroll-animate" data-anim="fadeInRight" data-delay="0.3s">
+        <img src="images/hero.webp" alt="Fresh Groceries">
+      </div>
+    </div>
+  </section>
+
+  <!-- Features Bar -->
+  <section class="features-bar">
+    <div class="container">
+      <div class="feature-item scroll-animate" data-anim="fadeInUp" data-delay="0.1s">
+        <i class="fas fa-truck"></i>
+        <span>Free Delivery</span>
+        <small>Orders over $50</small>
+      </div>
+      <div class="feature-item scroll-animate" data-anim="fadeInUp" data-delay="0.2s">
+        <i class="fas fa-undo"></i>
+        <span>Easy Returns</span>
+        <small>30-day policy</small>
+      </div>
+      <div class="feature-item scroll-animate" data-anim="fadeInUp" data-delay="0.3s">
+        <i class="fas fa-shield-alt"></i>
+        <span>Secure Payment</span>
+        <small>100% secure</small>
+      </div>
+      <div class="feature-item scroll-animate" data-anim="fadeInUp" data-delay="0.4s">
+        <i class="fas fa-clock"></i>
+        <span>Same Day</span>
+        <small>Delivery available</small>
+      </div>
+    </div>
+  </section>
+
+  <!-- Categories -->
+  <section class="categories" id="categories">
+    <div class="container">
+      <div class="section-header scroll-animate" data-anim="fadeInUp">
+        <h2>Shop by Category</h2>
+        <p>Browse our wide selection of fresh products</p>
+      </div>
+      <div class="category-grid stagger-children">
+        <div class="category-card" onclick="filterByCategory('Fruits')">
+          <img src="images/fruits.webp" alt="Fruits">
+          <h3>Fruits</h3>
+        </div>
+        <div class="category-card" onclick="filterByCategory('Vegetables')">
+          <img src="images/vegetables.webp" alt="Vegetables">
+          <h3>Vegetables</h3>
+        </div>
+        <div class="category-card" onclick="filterByCategory('Dairy')">
+          <img src="images/dairy.webp" alt="Dairy">
+          <h3>Dairy & Eggs</h3>
+        </div>
+        <div class="category-card" onclick="filterByCategory('Bakery')">
+          <img src="images/bakery.webp" alt="Bakery">
+          <h3>Bakery</h3>
+        </div>
+        <div class="category-card" onclick="filterByCategory('Meat')">
+          <img src="images/meat.webp" alt="Meat">
+          <h3>Meat & Seafood</h3>
+        </div>
+        <div class="category-card" onclick="filterByCategory('Beverages')">
+          <img src="images/beverages.webp" alt="Beverages">
+          <h3>Beverages</h3>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Products -->
+  <section class="products" id="products">
+    <div class="container">
+      <div class="section-header scroll-animate" data-anim="fadeInUp">
+        <h2>Featured Products</h2>
+        <p>Handpicked fresh items for you</p>
+      </div>
+      <div class="product-grid stagger-children" id="productGrid"></div>
+    </div>
+  </section>
+
+  <!-- Deal Banner -->
+  <section class="deal-banner" id="deals">
+    <div class="container">
+      <div class="deal-content scroll-animate" data-anim="fadeInLeft">
+        <span class="badge">Limited Offer</span>
+        <h2>Get 25% Off on<br>Your First Order</h2>
+        <p>Use code <strong>FRESH25</strong> at checkout and enjoy fresh groceries at unbeatable prices.</p>
+        <a href="#products" class="btn btn-primary">Order Now</a>
+      </div>
+      <div class="deal-image scroll-animate" data-anim="fadeInRight" data-delay="0.2s">
+        <img src="images/deal.webp" alt="Deal">
+      </div>
+    </div>
+  </section>
+
+  <!-- Newsletter -->
+  <section class="newsletter">
+    <div class="container scroll-animate" data-anim="fadeInUp">
+      <h2>Stay Fresh!</h2>
+      <p>Subscribe to get weekly deals and healthy recipes.</p>
+      <form onsubmit="handleNewsletter(event)">
+        <input type="email" id="newsletterEmail" placeholder="Enter your email" required>
+        <button type="submit" class="btn btn-primary">Subscribe</button>
+      </form>
+      <p id="newsletterMsg" style="font-size:13px;margin-top:12px;min-height:20px;"></p>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer" id="contact">
+    <div class="container scroll-animate" data-anim="fadeInUp">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <div class="logo"><img src="images/logo.webp" alt="Stackly"></div>
+          <p>Your trusted online grocery store. Fresh, organic, and delivered with care.</p>
+          <div class="social">
+            <a href="404.html"><i class="fab fa-facebook"></i></a>
+            <a href="404.html"><i class="fab fa-instagram"></i></a>
+            <a href="404.html"><i class="fab fa-twitter"></i></a>
+            <a href="404.html"><i class="fab fa-whatsapp"></i></a>
+          </div>
+        </div>
+        <div class="footer-col">
+          <h4>Quick Links</h4>
+          <a href="index.html">Home</a>
+          <a href="products.html">Products</a>
+          <a href="categories.html">Categories</a>
+          <a href="about.html">About Us</a>
+          <a href="contact.html">Contact</a>
+        </div>
+        <div class="footer-col">
+          <h4>Customer Service</h4>
+          <a href="#">Help Center</a>
+          <a href="#">Returns</a>
+          <a href="#">Shipping Info</a>
+          <a href="#">Privacy Policy</a>
+        </div>
+        <div class="footer-col">
+          <h4>Contact Us</h4>
+          <p><i class="fas fa-phone"></i> +1 234 567 890</p>
+          <p><i class="fas fa-envelope"></i> hello@Stackly.com</p>
+          <p><i class="fas fa-map-marker-alt"></i> 123 Market St, Food City</p>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2026 Stackly. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Cart Sidebar -->
+  <div class="cart-overlay" id="cartOverlay" onclick="toggleCart()"></div>
+  <div class="cart-sidebar" id="cartSidebar">
+    <div class="cart-header">
+      <h2>Your Cart</h2>
+      <button class="close-btn" onclick="toggleCart()">&times;</button>
+    </div>
+    <div class="cart-items" id="cartItems">
+      <p class="empty-cart">Your cart is empty</p>
+    </div>
+    <div class="cart-footer">
+      <div class="cart-total">
+        <span>Total:</span>
+        <span id="cartTotal">$0.00</span>
+      </div>
+      <button class="btn btn-primary" onclick="checkout()">Checkout</button>
+    </div>
+  </div>
+
+  <!-- Product Detail Modal -->
+  <div class="modal-overlay" id="modalOverlay" onclick="closeModal()"></div>
+  <div class="modal" id="productModal">
+    <button class="close-btn" onclick="closeModal()">&times;</button>
+    <div class="modal-content">
+      <img id="modalImg" src="" alt="">
+      <div class="modal-info">
+        <span class="modal-category" id="modalCategory"></span>
+        <h2 id="modalTitle"></h2>
+        <p id="modalDesc"></p>
+        <div class="modal-price">
+          <span class="current-price" id="modalPrice"></span>
+          <span class="old-price" id="modalOldPrice"></span>
+        </div>
+        <div class="quantity-control">
+          <button onclick="changeQty(-1)">-</button>
+          <span id="modalQty">1</span>
+          <button onclick="changeQty(1)">+</button>
+        </div>
+        <button class="btn btn-primary" onclick="addFromModal()">Add to Cart</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/auth.js"></script>
+  <script src="js/script.js"></script>
+</body>
+</html>

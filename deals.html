@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Deals - Stackly</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    .page-banner {
+      background: linear-gradient(135deg, #1b5e20 0%, #2e7d32 100%);
+      padding: 60px 0;
+      text-align: center;
+      color: white;
+    }
+    .page-banner h1 { font-size: 36px; font-weight: 800; margin-bottom: 8px; }
+    .page-banner p { font-size: 16px; opacity: 0.9; }
+    .deals-page { padding: 60px 0; }
+    .deal-hero-card {
+      background: linear-gradient(135deg, #fff3e0 0%, #ffe0b2 100%);
+      border-radius: var(--radius);
+      padding: 50px;
+      display: flex;
+      align-items: center;
+      gap: 40px;
+      margin-bottom: 50px;
+    }
+    .deal-hero-card .deal-content { flex: 1; }
+    .deal-hero-card .deal-content h2 { font-size: 32px; font-weight: 800; }
+    .deal-hero-card .deal-content .badge { background: var(--accent); }
+    .deal-hero-card .deal-content p { color: var(--text-light); margin: 12px 0 20px; }
+    .deal-hero-card .deal-content .btn { background: var(--accent); }
+    .deal-hero-card .deal-content .btn:hover { background: var(--accent-light); }
+    .deal-hero-card .deal-image { flex: 1; text-align: center; }
+    .deal-hero-card .deal-image img { max-width: 100%; border-radius: var(--radius); }
+    .deals-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 25px;
+      margin-bottom: 50px;
+    }
+    .deal-card {
+      background: var(--white);
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      transition: var(--transition);
+      cursor: pointer;
+    }
+    .deal-card:hover { transform: translateY(-5px); box-shadow: var(--shadow-hover); }
+    .deal-card img { width: 100%; height: 200px; object-fit: cover; }
+    .deal-card-body { padding: 20px; }
+    .deal-card-body .badge { margin-bottom: 10px; }
+    .deal-card-body h3 { font-size: 18px; margin-bottom: 6px; }
+    .deal-card-body p { font-size: 13px; color: var(--text-light); margin-bottom: 15px; }
+    .deal-card-body .deal-timer { display: flex; gap: 12px; margin-bottom: 15px; }
+    .deal-card-body .deal-timer .time-block {
+      text-align: center;
+      background: var(--bg);
+      padding: 8px 12px;
+      border-radius: var(--radius-sm);
+      min-width: 50px;
+    }
+    .deal-card-body .deal-timer .time-block span { display: block; font-weight: 700; font-size: 18px; color: var(--primary); }
+    .deal-card-body .deal-timer .time-block small { font-size: 10px; color: var(--text-light); text-transform: uppercase; }
+    .coupon-section {
+      background: var(--white);
+      border-radius: var(--radius);
+      padding: 40px;
+      text-align: center;
+      box-shadow: var(--shadow);
+    }
+    .coupon-section h2 { font-size: 26px; margin-bottom: 8px; }
+    .coupon-section p { color: var(--text-light); margin-bottom: 20px; }
+    .coupon-code {
+      display: inline-flex;
+      align-items: center;
+      gap: 15px;
+      background: var(--bg);
+      padding: 15px 30px;
+      border-radius: 50px;
+      border: 2px dashed var(--primary);
+      margin-bottom: 20px;
+    }
+    .coupon-code span { font-size: 24px; font-weight: 800; color: var(--primary); letter-spacing: 2px; }
+    .coupon-code button {
+      background: var(--primary);
+      color: white;
+      border: none;
+      padding: 8px 20px;
+      border-radius: 50px;
+      font-weight: 600;
+      cursor: pointer;
+      font-family: inherit;
+    }
+    .coupon-code button:hover { background: var(--primary-dark); }
+    @media (max-width: 768px) {
+      .page-banner { padding: 40px 0; }
+      .page-banner h1 { font-size: 28px; }
+      .deals-page { padding: 40px 0; }
+      .deal-hero-card { flex-direction: column; padding: 30px; text-align: center; }
+      .deal-hero-card .deal-content h2 { font-size: 26px; }
+      .deals-grid { grid-template-columns: 1fr; }
+      .coupon-section { padding: 25px; }
+      .coupon-code { flex-direction: column; padding: 15px 20px; }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="header">
+    <div class="container">
+      <div class="header-top">
+        <div class="logo"><img src="images/logo.webp" alt="Stackly"></div>
+        <div class="search-bar">
+          <i class="fas fa-search"></i>
+          <input type="text" id="searchInput" placeholder="Search fresh groceries..." oninput="filterProducts()">
+        </div>
+        <div class="header-actions">
+          <div class="cart-icon" onclick="toggleCart()">
+            <i class="fas fa-shopping-cart"></i>
+            <span id="cartCount">0</span>
+          </div>
+          <div class="user-dropdown">
+            <i class="fas fa-user" onclick="toggleUserMenu()"></i>
+            <div class="dropdown-menu" id="userMenu"></div>
+          </div>
+          <div class="menu-toggle" onclick="toggleMenu()">
+            <i class="fas fa-bars"></i>
+          </div>
+        </div>
+      </div>
+      <nav class="nav" id="mainNav">
+        <a href="index.html">Home</a>
+        <a href="products.html">Products</a>
+        <a href="categories.html">Categories</a>
+        <a href="deals.html" class="active">Deals</a>
+        <a href="about.html">About Us</a>
+        <a href="contact.html">Contact</a>
+        <div class="nav-auth" id="navAuth">
+          <a href="login.html" class="nav-login-btn"><i class="fas fa-sign-in-alt"></i> Login</a>
+          <a href="register.html" class="nav-register-btn"><i class="fas fa-user-plus"></i> Register</a>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <section class="page-banner">
+    <div class="container scroll-animate" data-anim="fadeInUp">
+      <h1>Today's Deals</h1>
+      <p>Exclusive offers and discounts on your favorite groceries</p>
+    </div>
+  </section>
+
+  <section class="deals-page">
+    <div class="container">
+      <div class="deal-hero-card">
+        <div class="deal-content scroll-animate" data-anim="fadeInLeft">
+          <span class="badge">Limited Offer</span>
+          <h2>Get 25% Off<br>Your First Order</h2>
+          <p>Use code <strong>FRESH25</strong> at checkout and enjoy fresh groceries at unbeatable prices. Offer valid for new customers only.</p>
+          <a href="products.html" class="btn btn-primary">Shop Now <i class="fas fa-arrow-right"></i></a>
+        </div>
+        <div class="deal-image scroll-animate" data-anim="fadeInRight" data-delay="0.2s">
+          <img src="images/deal.webp" alt="Limited Offer">
+        </div>
+      </div>
+
+      <h2 class="scroll-animate" data-anim="fadeInUp" style="font-size:26px;font-weight:700;margin-bottom:25px;"><i class="fas fa-bolt" style="color:var(--accent);margin-right:10px;"></i>Flash Deals</h2>
+      <div class="deals-grid stagger-children" id="flashDealsGrid"></div>
+
+      <h2 class="scroll-animate" data-anim="fadeInUp" style="font-size:26px;font-weight:700;margin-bottom:25px;"><i class="fas fa-tags" style="color:var(--primary);margin-right:10px;"></i>Discounted Products</h2>
+      <div class="product-grid stagger-children" id="discountedGrid"></div>
+
+      <div class="coupon-section scroll-animate" data-anim="scaleIn" style="margin-top:50px;">
+        <h2>Exclusive Coupon</h2>
+        <p>Use this coupon code on your next order and save big!</p>
+        <div class="coupon-code">
+          <span>FRESH25</span>
+          <button onclick="copyCoupon('FRESH25')">Copy Code</button>
+        </div>
+        <p style="font-size:13px;">* Terms and conditions apply. Valid on orders over $30.</p>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="container scroll-animate" data-anim="fadeInUp">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <div class="logo"><img src="images/logo.webp" alt="Stackly"></div>
+          <p>Your trusted online grocery store. Fresh, organic, and delivered with care.</p>
+          <div class="social">
+            <a href="404.html"><i class="fab fa-facebook"></i></a>
+            <a href="404.html"><i class="fab fa-instagram"></i></a>
+            <a href="404.html"><i class="fab fa-twitter"></i></a>
+            <a href="404.html"><i class="fab fa-whatsapp"></i></a>
+          </div>
+        </div>
+        <div class="footer-col">
+          <h4>Quick Links</h4>
+          <a href="index.html">Home</a>
+          <a href="products.html">Products</a>
+          <a href="categories.html">Categories</a>
+          <a href="about.html">About Us</a>
+          <a href="contact.html">Contact</a>
+        </div>
+        <div class="footer-col">
+          <h4>Customer Service</h4>
+          <a href="#">Help Center</a>
+          <a href="#">Returns</a>
+          <a href="#">Shipping Info</a>
+          <a href="#">Privacy Policy</a>
+        </div>
+        <div class="footer-col">
+          <h4>Contact Us</h4>
+          <p><i class="fas fa-phone"></i> +1 234 567 890</p>
+          <p><i class="fas fa-envelope"></i> hello@Stackly.com</p>
+          <p><i class="fas fa-map-marker-alt"></i> 123 Market St, Food City</p>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2026 Stackly. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <div class="cart-overlay" id="cartOverlay" onclick="toggleCart()"></div>
+  <div class="cart-sidebar" id="cartSidebar">
+    <div class="cart-header">
+      <h2>Your Cart</h2>
+      <button class="close-btn" onclick="toggleCart()">&times;</button>
+    </div>
+    <div class="cart-items" id="cartItems">
+      <p class="empty-cart">Your cart is empty</p>
+    </div>
+    <div class="cart-footer">
+      <div class="cart-total">
+        <span>Total:</span>
+        <span id="cartTotal">$0.00</span>
+      </div>
+      <button class="btn btn-primary" onclick="checkout()">Checkout</button>
+    </div>
+  </div>
+
+  <div class="modal-overlay" id="modalOverlay" onclick="closeModal()"></div>
+  <div class="modal" id="productModal">
+    <button class="close-btn" onclick="closeModal()">&times;</button>
+    <div class="modal-content">
+      <img id="modalImg" src="" alt="">
+      <div class="modal-info">
+        <span class="modal-category" id="modalCategory"></span>
+        <h2 id="modalTitle"></h2>
+        <p id="modalDesc"></p>
+        <div class="modal-price">
+          <span class="current-price" id="modalPrice"></span>
+          <span class="old-price" id="modalOldPrice"></span>
+        </div>
+        <div class="quantity-control">
+          <button onclick="changeQty(-1)">-</button>
+          <span id="modalQty">1</span>
+          <button onclick="changeQty(1)">+</button>
+        </div>
+        <button class="btn btn-primary" onclick="addFromModal()">Add to Cart</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/auth.js"></script>
+  <script src="js/script.js"></script>
+  <script>
+    function renderDeals() {
+      const flashDeals = products.filter(p => p.badge === 'Sale' || p.badge === '-20%');
+      const discounted = products.filter(p => p.oldPrice && !flashDeals.includes(p));
+
+      const flashGrid = document.getElementById('flashDealsGrid');
+      if (flashDeals.length === 0) {
+        flashGrid.innerHTML = '<p style="color:var(--text-light);">No flash deals available right now. Check back soon!</p>';
+      } else {
+        flashGrid.innerHTML = flashDeals.map(p => `
+          <div class="deal-card" onclick="openModal(${p.id})">
+            <img src="${p.img}" alt="${p.name}" loading="lazy">
+            <div class="deal-card-body">
+              <span class="badge">${p.badge}</span>
+              <h3>${p.name}</h3>
+              <p>${p.desc}</p>
+              <div class="deal-timer">
+                <div class="time-block"><span>12</span><small>Hours</small></div>
+                <div class="time-block"><span>45</span><small>Mins</small></div>
+                <div class="time-block"><span>30</span><small>Secs</small></div>
+              </div>
+              <div class="product-bottom">
+                <div class="product-price">
+                  <span class="current-price">$${p.price.toFixed(2)}</span>
+                  ${p.oldPrice ? `<span class="old-price">$${p.oldPrice.toFixed(2)}</span>` : ''}
+                </div>
+                <button class="add-btn" onclick="event.stopPropagation(); addToCart(${p.id})">
+                  <i class="fas fa-plus"></i>
+                </button>
+              </div>
+            </div>
+          </div>
+        `).join('');
+      }
+
+      const discGrid = document.getElementById('discountedGrid');
+      if (discounted.length === 0) {
+        discGrid.innerHTML = '<p style="color:var(--text-light);">No discounted products available right now.</p>';
+      } else {
+        renderProducts(discounted);
+      }
+    }
+
+    function copyCoupon(code) {
+      navigator.clipboard.writeText(code).then(() => {
+        const btn = event.target;
+        const text = btn.textContent;
+        btn.textContent = 'Copied!';
+        setTimeout(() => btn.textContent = text, 2000);
+      }).catch(() => {
+        alert('Coupon code: ' + code);
+      });
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      renderDeals();
+    });
+  </script>
+</body>
+</html>
